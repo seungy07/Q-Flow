@@ -1,0 +1,60 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.1.1'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'springproject'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies { // start.spring.io
+	// 의존성( dependencies ) { } 안에 프로젝트내 추가할 라이브러리 코드 -> 자동으로 라이브러리 설치
+	// 1. springboot
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	// 2. MYSQL jdbc
+	runtimeOnly 'com.mysql:mysql-connector-j'
+	// 3. 롬복 
+	compileOnly 'org.projectlombok:lombok'
+  	annotationProcessor 'org.projectlombok:lombok'
+	// 4. JPA
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// 5. Spring Reactive Web : HTTP 통신
+	implementation 'org.springframework.boot:spring-boot-starter-webflux'
+
+	// 6. XML 파싱
+	implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.22.2'
+
+	// LocalDateTime JSON 변환
+	implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+	
+	// 7. CSV 파싱
+	implementation 'com.opencsv:opencsv:5.12.0'
+
+	// 8.
+	implementation 'org.springframework.security:spring-security-crypto'
+
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+// 실제 DB를 변경하지 않는 생성기 REST 계약 테스트
+tasks.register('verifySimulationApi', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'springproject.SimulationApiCheck'
+    jvmArgs '-Dfile.encoding=UTF-8'
+}
