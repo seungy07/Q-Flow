@@ -1,0 +1,5 @@
+﻿material_code,material_name_kr,material_type,spec_detail,unit_weight_g,supplier_code,certification
+SHT_VEGAN_TENCEL,비건 텐셀(리오셀) 100% 수분 밀착 마스크 시트 원단,SHEET_FABRIC,"100% Lyocell, 40gsm, 3-Fold Z",3.0,SUP_LENZING_AUT,OEKO_TEX_CLASS_1_VEGAN
+SHT_BAMBOO_CELL,대나무 유래 천연 셀룰로오스 시트 원단,SHEET_FABRIC,"100% Bamboo Cellulose, 45gsm, 4-Fold",3.2,SUP_ECO_TEXTILE,FSC_BIODEGRADABLE
+MAT_AL_POUCH,3중지 차광 배리어 알루미늄 파우치,POUCH_BARRIER,PET 12um / AL 7um / LLDPE 80um,6.0,SUP_AL_PACK_KR,ISO15378_GMP
+MAT_CARTON_10EA,단포 10매입 아웃 카톤 박스,CARTON_BOX,"Royal Ivory 350g, Matte UV Coating",26.0,SUP_PRINT_TECH,FSC_MIX_CREDIT
